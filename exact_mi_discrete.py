@@ -202,7 +202,7 @@ def mle_pdf_vec(XX):
 '''
 # TODO
 
-from scipy import array
+#from scipy import array
 
 '''
  get interpolated score from pdf (smoothing)

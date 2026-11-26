@@ -6,7 +6,7 @@ import glob, os
 #usage: python3 char_tst.py <testing csvs/> <features: "p", "n", "pn"> <training output> <training output (p) as fallback> <target testing number>
 os.chdir(sys.argv[1])
 features = sys.argv[2]
-targettest = sys.argv[5]
+targettest = int(sys.argv[5])
 
 #targettest = 21000
 
@@ -151,7 +151,7 @@ def sumLogProbs(a, b):
         return b + np.log1p(np.exp(a - b))
 
 def sumlps(lps):
-    lps_fin = np.select([np.array(lps) != np.NINF], [np.array(lps)], default=0)
+    lps_fin = np.select([np.array(lps) != -np.inf], [np.array(lps)], default=0)
     acc = lps_fin[0]
     for i in range(1, len(lps_fin)):
         acc = sumLogProbs(acc, lps_fin[i])
